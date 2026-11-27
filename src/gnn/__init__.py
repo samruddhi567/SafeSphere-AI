@@ -1,0 +1,1 @@
+"""SafeSphere AI – gnn package."""

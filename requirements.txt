@@ -1,0 +1,49 @@
+# Core
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+httpx
+
+# Data Streaming
+kafka-python
+
+# Computer Vision
+ultralytics
+opencv-python-headless
+Pillow
+numpy
+
+# Machine Learning
+xgboost
+scikit-learn
+joblib
+pandas
+
+# Graph Neural Networks
+torch
+torch-geometric
+
+# AI Agent & Knowledge Base
+chromadb
+ollama
+langchain
+langchain-community
+sentence-transformers
+
+# Database
+sqlalchemy
+aiosqlite
+asyncpg
+
+# Utilities
+websockets
+python-multipart
+loguru
+tenacity
+pyYAML
+
+# Testing
+pytest
+pytest-asyncio
+httpx

@@ -1,0 +1,1 @@
+"""SafeSphere AI – ingestion package."""

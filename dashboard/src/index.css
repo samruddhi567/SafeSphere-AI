@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+:root {
+  --color-brand-900: #0f172a;
+  --color-brand-800: #1e293b;
+  --color-brand-700: #334155;
+  --color-brand-500: #0ea5e9;
+}
+
+body {
+  @apply bg-brand-900 text-slate-100 font-sans antialiased;
+  min-height: 100vh;
+}
+
+/* ── Leaflet overrides ───────────────────────────────────────────────────────── */
+.leaflet-container {
+  background: #0f172a !important;
+  font-family: inherit;
+}
+.leaflet-tile {
+  filter: brightness(0.6) saturate(0.5);
+}
+
+/* ── Severity badges ────────────────────────────────────────────────────────── */
+.badge-critical { @apply bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full; }
+.badge-high     { @apply bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full; }
+.badge-medium   { @apply bg-yellow-400 text-black text-xs font-bold px-2 py-0.5 rounded-full; }
+.badge-low      { @apply bg-green-600 text-white text-xs font-bold px-2 py-0.5 rounded-full; }
+
+/* ── Card ───────────────────────────────────────────────────────────────────── */
+.card {
+  @apply bg-brand-800 border border-brand-700 rounded-xl p-4;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-brand-900); }
+::-webkit-scrollbar-thumb { background: var(--color-brand-700); border-radius: 3px; }
+
+/* ── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2);   opacity: 0; }
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
