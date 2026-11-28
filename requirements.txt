@@ -1,49 +1,39 @@
-# Core
-fastapi
-uvicorn[standard]
-pydantic
-python-dotenv
-httpx
+# SafeSphere AI – Backend Dependencies
+# Core Python: 3.11+
 
-# Data Streaming
-kafka-python
+# ── Web API ───────────────────────────────────────────────────────────────────
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+python-dotenv==1.2.4
+python-multipart==0.0.32
 
-# Computer Vision
-ultralytics
-opencv-python-headless
-Pillow
-numpy
+# ── Database ──────────────────────────────────────────────────────────────────
+SQLAlchemy==2.1.3
+aiosqlite==0.22.1
 
-# Machine Learning
-xgboost
-scikit-learn
-joblib
-pandas
+# ── ML / Anomaly Detection ────────────────────────────────────────────────────
+xgboost==3.4.1
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy==2.5.3
 
-# Graph Neural Networks
-torch
-torch-geometric
+# ── RAG / Vector Store ────────────────────────────────────────────────────────
+chromadb==1.5.9
+sentence-transformers==6.1.0
 
-# AI Agent & Knowledge Base
-chromadb
-ollama
-langchain
-langchain-community
-sentence-transformers
+# ── LLM Agent ─────────────────────────────────────────────────────────────────
+ollama==0.6.3
 
-# Database
-sqlalchemy
-aiosqlite
-asyncpg
+# ── Computer Vision (optional – needed for YOLO inference) ───────────────────
+# ultralytics==8.4.172     # uncomment when GPU available
+# opencv-python-headless==5.0.0.93
 
-# Utilities
-websockets
-python-multipart
-loguru
-tenacity
-pyYAML
+# ── Message Streaming (optional – set DEMO_MODE=true to skip) ────────────────
+kafka-python==3.0.11
 
-# Testing
-pytest
-pytest-asyncio
-httpx
+# ── Utilities ─────────────────────────────────────────────────────────────────
+loguru==0.7.3
+pydantic==2.13.5
+pydantic-settings==2.15.0
+httpx==0.28.1
+requests==2.34.2

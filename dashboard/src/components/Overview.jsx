@@ -4,7 +4,7 @@ import {
   CheckCircle2, Flame, HeartPulse, UserX, ArrowRight
 } from 'lucide-react'
 import {
-  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid
+  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Cell
 } from 'recharts'
 
 export default function Overview({ summary, workers, incidents, onNavigate, onTriggerSimulation }) {
@@ -146,7 +146,11 @@ export default function Overview({ summary, workers, incidents, onNavigate, onTr
                   contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 8, fontSize: 12 }}
                   labelStyle={{ color: '#f8fafc' }}
                 />
-                <Bar dataKey="count" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+                    {severityChartData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.fill} />
+                    ))}
+                  </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -227,7 +231,11 @@ export default function Overview({ summary, workers, incidents, onNavigate, onTr
                 </div>
               </div>
               <span className="text-xs text-slate-500 whitespace-nowrap">
-                {inc.timestamp ? new Date(inc.timestamp).toLocaleTimeString() : 'Recent'}
+                {inc.timestamp
+                  ? (isNaN(Date.parse(inc.timestamp))
+                      ? inc.timestamp
+                      : new Date(inc.timestamp).toLocaleTimeString())
+                  : 'Recent'}
               </span>
             </div>
           ))}

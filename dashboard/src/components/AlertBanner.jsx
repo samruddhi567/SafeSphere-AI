@@ -42,7 +42,13 @@ export default function AlertBanner({ alert, onDismiss }) {
           {alert.camera_id  && <Detail label="Camera"   value={alert.camera_id} />}
           {alert.sensor_id  && <Detail label="Sensor"   value={alert.sensor_id} />}
           {alert.worker_id  && <Detail label="Worker"   value={alert.worker_id} />}
-          <Detail label="Time" value={new Date(alert.timestamp).toLocaleTimeString()} />
+          <Detail label="Time" value={
+            alert.timestamp
+              ? (isNaN(Date.parse(alert.timestamp))
+                  ? alert.timestamp
+                  : new Date(alert.timestamp).toLocaleTimeString())
+              : 'Now'
+          } />
         </div>
 
         {/* Emergency contacts */}

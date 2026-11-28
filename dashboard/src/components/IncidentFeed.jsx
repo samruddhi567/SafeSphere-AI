@@ -31,7 +31,11 @@ function IncidentCard({ incident, onResolve }) {
           </details>
         )}
         <p className="text-xs text-slate-500 mt-1">
-          {incident.timestamp ? new Date(incident.timestamp).toLocaleTimeString() : 'just now'}
+          {incident.timestamp
+            ? (isNaN(Date.parse(incident.timestamp))
+                ? incident.timestamp
+                : new Date(incident.timestamp).toLocaleTimeString())
+            : 'just now'}
         </p>
       </div>
       {incident.id && !incident.resolved && (

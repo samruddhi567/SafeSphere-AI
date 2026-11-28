@@ -1,4 +1,4 @@
-import { LayoutDashboard, Map, Bell, Activity, Users, Wifi, WifiOff } from 'lucide-react'
+import { LayoutDashboard, Map, Bell, Activity, Users, Wifi, WifiOff, Server } from 'lucide-react'
 
 const NAV_ITEMS = [
   { id: 'overview',  label: 'Overview',   icon: LayoutDashboard },
@@ -8,14 +8,7 @@ const NAV_ITEMS = [
   { id: 'workers',   label: 'Workers',    icon: Users },
 ]
 
-const STATUS_COLORS = {
-  open:       'text-green-400',
-  connecting: 'text-yellow-400',
-  closed:     'text-red-400',
-  error:      'text-red-500',
-}
-
-export default function Sidebar({ activeView, onNavigate, wsStatus }) {
+export default function Sidebar({ activeView, onNavigate, wsStatus, backendOnline }) {
   return (
     <aside className="w-16 md:w-52 bg-brand-800 border-r border-brand-700 flex flex-col">
       {/* Navigation */}
@@ -31,17 +24,28 @@ export default function Sidebar({ activeView, onNavigate, wsStatus }) {
                 : 'text-slate-400 hover:text-white hover:bg-brand-700/50'}
             `}
           >
-            <Icon size={18} />
-            <span className="hidden md:inline">{label}</span>
+            <Icon size={18} className="shrink-0" />
+            <span className="hidden md:inline truncate">{label}</span>
           </button>
         ))}
       </nav>
 
-      {/* WS Connection status */}
-      <div className="p-4 border-t border-brand-700">
-        <div className={`flex items-center gap-2 text-xs ${STATUS_COLORS[wsStatus] ?? 'text-slate-400'}`}>
-          {wsStatus === 'open' ? <Wifi size={14} /> : <WifiOff size={14} />}
-          <span className="hidden md:inline capitalize">{wsStatus}</span>
+      {/* Status footer */}
+      <div className="p-3 border-t border-brand-700 space-y-2">
+        {/* WebSocket status */}
+        <div className={`flex items-center gap-2 text-xs rounded-lg px-2 py-1.5
+          ${wsStatus === 'open' ? 'text-green-400' : 'text-slate-500'}`}>
+          {wsStatus === 'open'
+            ? <Wifi size={13} className="shrink-0" />
+            : <WifiOff size={13} className="shrink-0" />}
+          <span className="hidden md:inline capitalize">{wsStatus === 'open' ? 'WebSocket Live' : `WS ${wsStatus}`}</span>
+        </div>
+
+        {/* Backend API status */}
+        <div className={`flex items-center gap-2 text-xs rounded-lg px-2 py-1.5
+          ${backendOnline ? 'text-green-400' : 'text-yellow-500'}`}>
+          <Server size={13} className="shrink-0" />
+          <span className="hidden md:inline">{backendOnline ? 'API Online' : 'Demo Mode'}</span>
         </div>
       </div>
     </aside>
