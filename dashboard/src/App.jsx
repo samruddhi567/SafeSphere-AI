@@ -7,6 +7,9 @@ import IncidentFeed from './components/IncidentFeed.jsx'
 import SensorPanel from './components/SensorPanel.jsx'
 import WorkerStatus from './components/WorkerStatus.jsx'
 import AlertBanner from './components/AlertBanner.jsx'
+import AICopilot from './components/AICopilot.jsx'
+import { playCriticalSiren } from './utils/soundAlert.js'
+import { exportShiftSafetyReport } from './utils/exportReport.js'
 import { useWebSocket } from './hooks/useWebSocket.js'
 import {
   getDashboardSummary, getWorkers, getIncidents,
@@ -73,6 +76,7 @@ export default function App() {
   const [sensorReadings, setSensorReadings] = useState(DEFAULT_SENSORS)
   const [criticalAlert,  setCriticalAlert] = useState(null)
   const [backendOnline,  setBackendOnline] = useState(false)
+  const [soundEnabled,   setSoundEnabled]  = useState(true)
 
   const { events, status, lastEvent } = useWebSocket(200)
   const simTickRef = useRef(null)
@@ -165,6 +169,13 @@ export default function App() {
     }
   }, [fetchAll])
 
+  // ── Trigger siren when critical alert becomes active ───────────────────────
+  useEffect(() => {
+    if (criticalAlert && soundEnabled) {
+      playCriticalSiren()
+    }
+  }, [criticalAlert, soundEnabled])
+
   // ── Acknowledge & resolve ──────────────────────────────────────────────────
   const handleAcknowledgeAlert = useCallback(async () => {
     if (criticalAlert?.id) {
@@ -183,7 +194,13 @@ export default function App() {
       <Sidebar activeView={view} onNavigate={setView} wsStatus={status} backendOnline={backendOnline} />
 
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header summary={summary} backendOnline={backendOnline} />
+        <Header
+          summary={summary}
+          backendOnline={backendOnline}
+          soundEnabled={soundEnabled}
+          onToggleSound={() => setSoundEnabled(s => !s)}
+          onExportReport={() => exportShiftSafetyReport({ summary, workers, incidents, sensorReadings })}
+        />
 
         <main className="flex-1 overflow-auto p-4">
           {view === 'overview'  && (
@@ -199,6 +216,7 @@ export default function App() {
           {view === 'incidents' && <IncidentFeed incidents={incidents} wsEvents={events} />}
           {view === 'sensors'   && <SensorPanel readings={sensorReadings} />}
           {view === 'workers'   && <WorkerStatus workers={workers} />}
+          {view === 'copilot'   && <AICopilot />}
         </main>
       </div>
 

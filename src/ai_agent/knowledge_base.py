@@ -14,7 +14,6 @@ from typing import Optional
 import chromadb
 from chromadb.config import Settings
 from loguru import logger
-from sentence_transformers import SentenceTransformer
 
 CHROMA_HOST       = os.getenv("CHROMA_HOST", "localhost")
 CHROMA_PORT       = int(os.getenv("CHROMA_PORT", "8001"))
@@ -176,9 +175,13 @@ class SafetyKnowledgeBase:
             )
         return self._client
 
-    def _get_embedder(self) -> SentenceTransformer:
+    def _get_embedder(self):
         if self._embedder is None:
-            self._embedder = SentenceTransformer(EMBEDDING_MODEL)
+            from sentence_transformers import SentenceTransformer
+            try:
+                self._embedder = SentenceTransformer(EMBEDDING_MODEL, local_files_only=True)
+            except Exception:
+                self._embedder = SentenceTransformer(EMBEDDING_MODEL)
         return self._embedder
 
     def _get_collection(self) -> chromadb.Collection:

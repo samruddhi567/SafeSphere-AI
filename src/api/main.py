@@ -20,7 +20,7 @@ from loguru import logger
 load_dotenv()
 
 from src.api.db.database import init_db, seed_initial_data, AsyncSessionLocal, IncidentDB, SensorReadingDB, WorkerDB
-from src.api.routes import dashboard, incidents, sensors, workers
+from src.api.routes import agent, dashboard, incidents, sensors, workers
 
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000").split(",")
 
@@ -98,6 +98,7 @@ app.include_router(incidents.router, prefix="/api/incidents", tags=["Incidents"]
 app.include_router(workers.router,   prefix="/api/workers",   tags=["Workers"])
 app.include_router(sensors.router,   prefix="/api/sensors",   tags=["Sensors"])
 app.include_router(dashboard.router, prefix="/api/dashboard", tags=["Dashboard"])
+app.include_router(agent.router,     prefix="/api/agent",     tags=["AI Copilot"])
 
 
 # ── WebSocket endpoint ─────────────────────────────────────────────────────────

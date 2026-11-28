@@ -1,7 +1,7 @@
 import React from 'react'
-import { Shield, Wifi, WifiOff } from 'lucide-react'
+import { Shield, Wifi, WifiOff, Volume2, VolumeX, Download } from 'lucide-react'
 
-export default function Header({ summary, backendOnline }) {
+export default function Header({ summary, backendOnline, soundEnabled, onToggleSound, onExportReport }) {
   const active  = summary?.active_incidents ?? '–'
   const workers = summary?.total_workers    ?? '–'
   const coAvg   = typeof summary?.avg_co_ppm === 'number'
@@ -28,8 +28,30 @@ export default function Header({ summary, backendOnline }) {
           color={status === 'OPERATIONAL' ? 'text-green-400' : 'text-red-400'} />
       </div>
 
-      {/* Right: backend badge + clock */}
-      <div className="flex items-center gap-4 shrink-0">
+      {/* Right: export + sound + backend badge + clock */}
+      <div className="flex items-center gap-3 shrink-0">
+        <button
+          onClick={onExportReport}
+          className="flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-600 text-slate-200 border border-brand-600 transition"
+          title="Download Shift Safety Audit Report (CSV)"
+        >
+          <Download size={13} />
+          <span className="hidden lg:inline">Export Report</span>
+        </button>
+
+        <button
+          onClick={onToggleSound}
+          className={`flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg border transition ${
+            soundEnabled
+              ? 'text-cyan-300 border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20'
+              : 'text-slate-400 border-brand-700 bg-brand-900/60 hover:text-white'
+          }`}
+          title={soundEnabled ? 'Mute Critical Siren' : 'Enable Critical Siren'}
+        >
+          {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
+          <span className="hidden xl:inline">{soundEnabled ? 'Siren On' : 'Muted'}</span>
+        </button>
+
         {/* Backend connection badge */}
         <div className={`hidden sm:flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border
           ${backendOnline

@@ -55,3 +55,14 @@ export const getSensorReadings = (params = {}) => {
   const qs = new URLSearchParams(params).toString()
   return fetchWithTimeout(`${BASE}/sensors${qs ? `?${qs}` : ''}`)
 }
+
+// ── AI Safety Copilot (RAG + ReAct) ───────────────────────────────────────────
+export const askCopilot = (question, zone = null) =>
+  fetchWithTimeout(`${BASE}/agent/ask`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question, zone, n_results: 3 }),
+  })
+
+export const getKnowledgeMetadata = () =>
+  fetchWithTimeout(`${BASE}/agent/knowledge`)

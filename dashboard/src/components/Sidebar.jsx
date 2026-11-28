@@ -1,4 +1,4 @@
-import { LayoutDashboard, Map, Bell, Activity, Users, Wifi, WifiOff, Server } from 'lucide-react'
+import { LayoutDashboard, Map, Bell, Activity, Users, Bot, Wifi, WifiOff, Server } from 'lucide-react'
 
 const NAV_ITEMS = [
   { id: 'overview',  label: 'Overview',   icon: LayoutDashboard },
@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { id: 'incidents', label: 'Incidents',  icon: Bell },
   { id: 'sensors',   label: 'Sensors',    icon: Activity },
   { id: 'workers',   label: 'Workers',    icon: Users },
+  { id: 'copilot',   label: 'AI Copilot', icon: Bot },
 ]
 
 export default function Sidebar({ activeView, onNavigate, wsStatus, backendOnline }) {
